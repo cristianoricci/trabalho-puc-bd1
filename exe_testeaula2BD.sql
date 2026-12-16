@@ -28,7 +28,8 @@ CREATE TABLE revendedoras (
 cnpj BIGINT PRIMARY KEY,
 nome VARCHAR(30),
 cpfproprietario BIGINT,
-estado CHAR(2)
+estado CHAR(2),
+CONSTRAINT fk_revendedora_proprietario FOREIGN KEY (cpfproprietario) REFERENCES consumidores (cpf)
 );
 
 CREATE TABLE negocios (
@@ -37,7 +38,10 @@ cpfcomprador BIGINT,
 cnpjrevenda BIGINT,
 codigoauto INT,
 data DATE,
-preco DECIMAL (10, 2)
+preco DECIMAL (10, 2),
+CONSTRAINT fk_negocio_comprador FOREIGN KEY (cpfcomprador) REFERENCES consumidores (cpf),
+CONSTRAINT fk_negocio_revenda FOREIGN KEY (cnpjrevenda) REFERENCES revendedoras (cnpj),
+CONSTRAINT fk_negocio_automovel FOREIGN KEY (codigoauto) REFERENCES automoveis (codigo)
 );
 
 CREATE TABLE garagens (
@@ -45,7 +49,9 @@ cnpjrevenda BIGINT,
 codigoauto INT,
 anoauto INT,
 quantidade INT,
-PRIMARY KEY (cnpjrevenda, codigoauto)
+PRIMARY KEY (cnpjrevenda, codigoauto),
+CONSTRAINT fk_garagem_revenda FOREIGN KEY (cnpjrevenda) REFERENCES revendedoras (cnpj),
+CONSTRAINT fk_garagem_automovel FOREIGN KEY (codigoauto) REFERENCES automoveis (codigo)
 );
 
 -- 3. INSERÇÃO DE DADOS
